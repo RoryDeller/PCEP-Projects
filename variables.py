@@ -1,5 +1,8 @@
-for i in range(12):
-    print(i)
-    
-		
-
+print(3.5E5)    #Exponent to the power of 10
+print(0o123)    #Octal
+print(111_111)  #underscores are legal to seperate digits
+print(0x123)    #Hexadecimal
+print(6.62607E-34) #Planck's constant
+print(2**2**3)  #Right-sided binding
+print(2*3%5)    #Left-sided binding comparing equal operators
+print((5*((25%13)+100)/(2*13))//2)
