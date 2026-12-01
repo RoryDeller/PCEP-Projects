@@ -11,6 +11,7 @@ def getWatchList(account):                  #Use .info to retrive the last marke
                                             #Decimal module allows precise rounding to the recorded market value on Stocks App
     for asset in account.keys():
         stat = yf.Ticker(asset)
+        #print(stat.info)
         if ['regularMarketPrice'] == None or ['regularMarketPreviousClose'] == None:
             percentR = None
         else:
@@ -26,10 +27,10 @@ def writeCSV(account):                      #Iterate all dictionary contents & f
     
     with open('watchlist.csv', 'w', newline='') as csvfile:
         asset = csv.writer(csvfile, delimiter=',', quotechar='|', quoting=csv.QUOTE_MINIMAL)
-        asset.writerow(['Ticker']+['Last Price']+['Yesterday Price']+['Percentage Change'])
+        asset.writerow(['Ticker']+['Last Price']+['Yesterday Price']+['Percentage Change']+['Status'])
         for ticker,stats in account.items():
             (lastPrice, yesterdayPrice, percent, status) = stats
-            lastPrice, yesterdayPrice, percent = f"£{lastPrice:,.2f}", f"£{lastPrice:,.2f}", f"{percent}%"
+            lastPrice, yesterdayPrice, percent = f"£{lastPrice:,.2f}", f"£{yesterdayPrice:,.2f}", f"{percent}%"
             asset.writerow([ticker]+[lastPrice]+[yesterdayPrice]+[percent]+[status])
     return
 
@@ -46,6 +47,7 @@ def writeTXT(account):
     
     
 print(writeCSV(getWatchList(ISA)))
-print(writeTXT(getWatchList(ISA)))
+#print(writeTXT(getWatchList(ISA)))
+
 
 
