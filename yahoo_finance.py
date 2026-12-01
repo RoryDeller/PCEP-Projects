@@ -11,11 +11,10 @@ def getWatchList(account):                  #Use .info to retrive the last marke
                                             #Decimal module allows precise rounding to the recorded market value on Stocks App
     for asset in account.keys():
         stat = yf.Ticker(asset)
-        #print(stat.info)
-        if ['regularMarketPrice'] == None or ['regularMarketPreviousClose'] == None:
+        current, last, state = stat.info['regularMarketPrice'], stat.info['regularMarketPreviousClose'], stat.info['marketState']
+        if current == None or last == None:
             percentR = None
-        else:
-            current, last, state = stat.info['regularMarketPrice'], stat.info['regularMarketPreviousClose'], stat.info['marketState']
+        else:  
             percent = round((((current - last) / last) *  100),3)
             percentR = float(d(str(percent)).quantize(d('0.01'), rounding=ROUND_HALF_EVEN))
         account[asset] = (current, last,  percentR, state)           
