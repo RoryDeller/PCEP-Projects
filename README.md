@@ -6,4 +6,4 @@ A hands-on learning repository built alongside my **PCEP (Certified Entry-Level 
 Rather than limiting practice to basic IDLE exercises, this project mirrors a real development workflow:
 * **Environment Management:** Isolated dependencies using a Python virtual environment (venv) and pip.
 * **Data Ingestion:** Fetches live market metrics (current price, previous close, market state) via the yfinance API.
-* **Precision & File I/O:** Using Python's decimal module for accurate financial rounding and exports structured outputs using native file-handling.
+* **Precision & File I/O:** Using Python's decimal module for accurate financial rounding and exports structured outputs using a draggable CSV
